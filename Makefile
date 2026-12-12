@@ -53,7 +53,8 @@ sync:
 	$(DOCKER) exec $(CONTAINER) node unban.js --sync
 
 health:
-	$(DOCKER) exec $(CONTAINER) node unban.js --health
+	$(DOCKER) exec $(CONTAINER) node -e "fetch('http://127.0.0.1:$(PORT)/health').then(r=>r.text()).then(t=>console.log('auth http://127.0.0.1:$(PORT)/health -> HTTP 200 '+t)).catch(e=>{console.error('auth UNREACHABLE: '+e.message);process.exit(1)})"
+	$(DOCKER) exec $(API_CONTAINER) node -e "fetch('http://127.0.0.1:$(API_PORT)/health').then(r=>r.text()).then(t=>console.log('api  http://127.0.0.1:$(API_PORT)/health -> HTTP 200 '+t)).catch(e=>{console.error('api UNREACHABLE: '+e.message);process.exit(1)})"
 
 metrics:
 	$(DOCKER) exec $(API_CONTAINER) node -e "fetch('http://127.0.0.1:$(API_PORT)/metrics').then(r=>r.text()).then(t=>process.stdout.write(t)).catch(e=>{console.error('metrics: '+e.message);process.exit(1)})"

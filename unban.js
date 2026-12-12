@@ -142,6 +142,9 @@ async function sync() {
 }
 
 async function health() {
+  // Beide Prozesse laufen in getrennten Containern: die Basis-URLs koennen
+  // per ADMIN_BASE/API_BASE auf den jeweils anderen Container zeigen
+  // (z.B. API_BASE=http://apikey-auth-api:8001). Default bleibt loopback.
   let failed = false;
   for (const [name, url] of [
     ["auth", `${authBase}/health`],
