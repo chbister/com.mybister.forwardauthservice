@@ -4,6 +4,8 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "start:api": "node api.js",
+    "test": "node --test"
   }
 }
